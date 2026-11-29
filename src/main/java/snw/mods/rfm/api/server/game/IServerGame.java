@@ -1,6 +1,6 @@
 package snw.mods.rfm.api.server.game;
 
-import snw.mods.rfm.api.game.IGameState;
+import snw.mods.rfm.api.game.IGame;
 import snw.mods.rfm.api.server.game.boot.GameBootContext;
 import snw.mods.rfm.api.server.game.eliminate.IEliminateSequence;
 import snw.mods.rfm.api.server.game.ending.GameEndingContext;
@@ -19,7 +19,7 @@ import java.util.Collection;
  * <p>
  * Every method is expected to be called on the server thread.
  */
-public interface IServerGame {
+public interface IServerGame extends IGame {
 
     /**
      * Start this game, binding it to the server.
@@ -54,14 +54,8 @@ public interface IServerGame {
      *
      * @return A read-only view of the players of this game
      */
+    @Override
     Collection<? extends IServerGamePlayer> getPlayersView();
-
-    /**
-     * Get the current state of this game.
-     *
-     * @return The current state
-     */
-    IGameState getState();
 
     /**
      * Get the property board holding the values of the running game.

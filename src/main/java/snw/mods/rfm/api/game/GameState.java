@@ -1,5 +1,9 @@
 package snw.mods.rfm.api.game;
 
+import snw.mods.rfm.api.util.NamespacedPath;
+
+import java.util.Locale;
+
 /**
  * The lifecycle state of a game.
  *
@@ -40,5 +44,14 @@ public enum GameState implements IGameState {
     @Override
     public boolean isRunning() {
         return running;
+    }
+
+    @Override
+    public NamespacedPath toNamespacedPath() {
+        return new NamespacedPath("rfm", toKey(this));
+    }
+
+    public static String toKey(GameState state) {
+        return state.name().toLowerCase(Locale.ROOT);
     }
 }

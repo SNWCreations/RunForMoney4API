@@ -20,6 +20,15 @@ public interface IModPlatform {
     IMinecraftServer getMinecraftServer();
 
     /**
+     * Get the active Minecraft client instance. <br>
+     * On a dedicated server this method will always throw a {@link UnsupportedOperationException}.
+     * On a client it should return a non-null value.
+     *
+     * @return The active Minecraft client instance running this mod, or fail if the method get called on logical server
+     */
+    IMinecraftClient getMinecraftClient();
+
+    /**
      * Create an event which calls every listener and ignores their return values.
      *
      * @param typeGetter The empty varargs used for type inference, must not be supplied explicitly
