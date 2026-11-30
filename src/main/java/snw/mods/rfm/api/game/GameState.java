@@ -1,5 +1,6 @@
 package snw.mods.rfm.api.game;
 
+import snw.mods.rfm.api.IModConstants;
 import snw.mods.rfm.api.util.NamespacedPath;
 
 import java.util.Locale;
@@ -48,7 +49,7 @@ public enum GameState implements IGameState {
 
     @Override
     public NamespacedPath toNamespacedPath() {
-        return new NamespacedPath("rfm", toKey(this));
+        return new NamespacedPath(IModConstants.MOD_ID, toKey(this));
     }
 
     public static String toKey(GameState state) {
