@@ -4,6 +4,8 @@ import snw.mods.rfm.api.game.IGame;
 import snw.mods.rfm.api.server.game.boot.GameBootContext;
 import snw.mods.rfm.api.server.game.eliminate.IEliminateSequence;
 import snw.mods.rfm.api.server.game.ending.GameEndingContext;
+import snw.mods.rfm.api.server.game.option.IServerGameOptions;
+import snw.mods.rfm.api.server.game.property.GameOption;
 import snw.mods.rfm.api.server.game.property.GamePlayDomain;
 import snw.mods.rfm.api.server.game.task.ITickTaskManager;
 import snw.mods.rfm.api.util.property.PropertyBoard;
@@ -81,5 +83,12 @@ public interface IServerGame extends IGame {
      */
     ITickTaskManager getTickTaskManager();
 
-    // todo extract methods for API use
+    /**
+     * Get the access to getters of options we defined. <br>
+     * For third-party options, use their exposed {@link GameOption} implementations
+     *  to query {@link #getPropertyBoard() the property board}.
+     *
+     * @return The access to getters of options we defined
+     */
+    IServerGameOptions getOptions();
 }
