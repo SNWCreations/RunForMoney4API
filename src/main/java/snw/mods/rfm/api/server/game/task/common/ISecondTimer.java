@@ -7,9 +7,9 @@ import snw.mods.rfm.api.util.EventProvider;
  * A countdown measured in game seconds.
  * <p>
  * The timer advances only while the game is running and not frozen, so freezing the game pauses it. Every
- * elapsed game second produces exactly one notification: the first {@code N - 1} seconds of an
- * {@code N}-second timer are reported through {@link Events#onSecondPassed()} as {@code N-1, N-2, ..., 1},
- * and the final second fires {@link Events#onTimeUp()} instead. Both happen on the server thread.
+ * elapsed game second produces exactly one notification. Forward time reports
+ * {@code N-1, N-2, ..., 1} and fires {@link Events#onTimeUp()} for the final second; reverse time
+ * reports increasing remaining values. Both happen on the server thread.
  * <p>
  * The events are reachable through {@link #events()}; the {@link Events} type lets a specific timer declare
  * its own event group without changing the rest of this contract.
@@ -30,6 +30,13 @@ public interface ISecondTimer<E extends ISecondTimer.Events> extends EventProvid
      * @return True if the countdown finished
      */
     boolean isDone();
+
+    /**
+     * Check whether the speed used by the most recent tick runs this timer in reverse.
+     *
+     * @return True when the cached speed used by the most recent tick makes remaining time increase
+     */
+    boolean isReversed();
 
     /**
      * The events of a second timer.
