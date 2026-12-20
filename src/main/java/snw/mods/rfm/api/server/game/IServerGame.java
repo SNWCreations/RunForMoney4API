@@ -1,6 +1,7 @@
 package snw.mods.rfm.api.server.game;
 
 import snw.mods.rfm.api.game.IGame;
+import snw.mods.rfm.api.game.IGameState;
 import snw.mods.rfm.api.server.game.boot.GameBootContext;
 import snw.mods.rfm.api.server.game.eliminate.IEliminateSequence;
 import snw.mods.rfm.api.server.game.ending.GameEndingContext;
@@ -91,4 +92,14 @@ public interface IServerGame extends IGame {
      * @return The access to getters of options we defined
      */
     IServerGameOptions getOptions();
+
+    /**
+     * Set the frozen status of the game. <br>
+     * This will fail if the game is not running, so be sure {@link IGameState#isRunning()} is checked before calling this.
+     *
+     * @param frozen Frozen status
+     * @return True if the status was changed, false otherwise
+     * @throws IllegalStateException Thrown if the game is not running
+     */
+    boolean setFrozen(boolean frozen);
 }
