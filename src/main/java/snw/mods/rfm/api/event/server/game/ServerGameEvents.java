@@ -66,8 +66,7 @@ public interface ServerGameEvents {
 
     /**
      * Called once a game is being started. <br>
-     * Return {@link EventResult#FALSE} to stop the game from starting, doing so leads {@link IServerGame#start} method
-     *  of given object return false as result.
+     * Return {@link EventResult#FALSE} to reject the launch; the game launcher reports this in its result.
      * <p>
      * The game's state is already {@link snw.mods.rfm.api.game.GameState#RUNNING} and the properties shared
      * between the boot phase and gameplay have already been carried over when this event is dispatched, but

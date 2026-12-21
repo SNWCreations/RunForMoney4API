@@ -19,4 +19,11 @@ public interface IMinecraftServer {
      */
     @SuppressWarnings("SpellCheckingInspection") // No need to check nickname used on Internet!
     int getTickRate();
+
+    /**
+     * Get the service provided by the mod on server.
+     *
+     * @return The mod service accessor
+     */
+    IServerModService getModService();
 }
