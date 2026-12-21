@@ -13,4 +13,6 @@ public interface IServerGameOptions {
     int getOutAutoApproveInterval();
 
     Optional<Position> getPositionOfRoomForEliminated();
+
+    double getRadiusOfSkippingTeleportationToEliminatedRoom();
 }
