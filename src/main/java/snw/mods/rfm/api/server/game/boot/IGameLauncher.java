@@ -21,8 +21,9 @@ public interface IGameLauncher {
 
     /**
      * Start a game using the provided boot context. <br>
-     * The supplied context is caller-managed. This method never resets or replaces the server's default
-     * boot context, even when the supplied object is the one returned by {@link #getDefaultBootContext()}.
+     * The supplied context is caller-managed if it is not equal to {@link #getDefaultBootContext() default boot context}. <br>
+     * This method never resets or replaces the server's default boot context, even when the supplied object
+     * is the one returned by {@link #getDefaultBootContext()}.
      *
      * @param context The context to use for this launch
      * @return The launch result
