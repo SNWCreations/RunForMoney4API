@@ -1,5 +1,6 @@
 package snw.mods.rfm.api.server.game;
 
+import org.jetbrains.annotations.Nullable;
 import snw.mods.rfm.api.game.IGame;
 import snw.mods.rfm.api.game.IGameState;
 import snw.mods.rfm.api.server.game.eliminate.IEliminateSequence;
@@ -84,4 +85,15 @@ public interface IServerGame extends IGame {
      * @throws IllegalStateException Thrown if the game is not running
      */
     boolean setFrozen(boolean frozen);
+
+    /**
+     * Eliminate the given player in this game.
+     *
+     * @param player The player being eliminated
+     * @param eliminator The eliminator, may be null
+     * @param mustImmediate True if the given player should be immediately eliminated
+     * @return True if the player (maybe scheduled for, if not immediate and auto approve interval exist) eliminated
+     *          after the call, false if player is not eliminatable (already eliminated, or not a runner, etc.)
+     */
+    boolean eliminate(IServerGamePlayer player, @Nullable IServerGamePlayer eliminator, boolean mustImmediate) throws IllegalArgumentException;
 }
