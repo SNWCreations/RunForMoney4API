@@ -6,6 +6,7 @@ import snw.mods.rfm.api.event.EventResult;
 import snw.mods.rfm.api.server.game.IServerGame;
 import snw.mods.rfm.api.server.game.boot.GameBootContext;
 import snw.mods.rfm.api.server.game.ending.GameEndingContext;
+import snw.mods.rfm.api.server.game.frontend.PlayerFrontend;
 import snw.mods.rfm.api.server.game.task.common.IHunterReleaseTimer;
 import snw.mods.rfm.api.server.game.win.WinResult;
 
@@ -63,6 +64,13 @@ public interface ServerGameEvents {
      * @see HunterReleaseTimerInitialized
      */
     Event<HunterReleaseTimerInitialized> HUNTER_RELEASE_TIMER_INITIALIZED = Event.makeLoop();
+    /**
+     * Asked when a game is created for a frontend supplied by an API consumer.
+     *
+     * <p>The first non-empty value wins.  If no listener supplies one, the platform's default
+     * frontend is used.</p>
+     */
+    Event<GatherPlayerFrontend> GATHER_PLAYER_FRONTEND = Event.makeCompoundEventResult();
 
     /**
      * Called once a game is being started. <br>
@@ -197,5 +205,22 @@ public interface ServerGameEvents {
          * @param timer The created timer, which is not ticking yet
          */
         void handle(IServerGame game, IHunterReleaseTimer timer);
+    }
+
+    /**
+     * Supplies the presentation hooks for a newly created game.
+     * <p>
+     * Return a result carrying a {@link PlayerFrontend} to select it. Return
+     * {@link CompoundEventResult#pass()} to let another listener provide one. If every listener passes,
+     * the platform's default frontend is used.
+     */
+    interface GatherPlayerFrontend {
+        /**
+         * Provide a frontend for the game being created.
+         *
+         * @param game the game which is selecting its frontend
+         * @return a result carrying the supplied frontend, or an empty result to continue evaluation
+         */
+        CompoundEventResult<PlayerFrontend> provide(IServerGame game);
     }
 }

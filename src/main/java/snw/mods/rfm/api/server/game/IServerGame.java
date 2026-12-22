@@ -5,6 +5,7 @@ import snw.mods.rfm.api.game.IGame;
 import snw.mods.rfm.api.game.IGameState;
 import snw.mods.rfm.api.server.game.eliminate.IEliminateSequence;
 import snw.mods.rfm.api.server.game.ending.GameEndingContext;
+import snw.mods.rfm.api.server.game.frontend.PlayerFrontend;
 import snw.mods.rfm.api.server.game.option.IServerGameOptions;
 import snw.mods.rfm.api.server.game.property.GameOption;
 import snw.mods.rfm.api.server.game.property.GamePlayDomain;
@@ -75,6 +76,13 @@ public interface IServerGame extends IGame {
      * @return The access to getters of options we defined
      */
     IServerGameOptions getOptions();
+
+    /**
+     * Get the presentation hooks used by this game.
+     *
+     * @return The frontend selected when this game was created
+     */
+    PlayerFrontend getPlayerFrontend();
 
     /**
      * Set the frozen status of the game. <br>
