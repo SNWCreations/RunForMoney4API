@@ -1,7 +1,9 @@
 package snw.mods.rfm.api.server.game.task.common;
 
+import org.jetbrains.annotations.Range;
 import snw.mods.rfm.api.event.Event;
 import snw.mods.rfm.api.util.EventProvider;
+import snw.mods.rfm.api.util.TriState;
 
 /**
  * A countdown measured in game seconds.
@@ -22,7 +24,15 @@ public interface ISecondTimer<E extends ISecondTimer.Events> extends EventProvid
      *
      * @return The remaining seconds, never negative
      */
-    int getRemainingSeconds();
+    @Range(from = 0, to = Integer.MAX_VALUE) int getRemainingSeconds();
+
+    /**
+     * Set how many game seconds are left for this timer.
+     *
+     * @param seconds The remaining seconds, never negative
+     * @throws IllegalArgumentException Thrown if given argument is negative
+     */
+    void setRemainingSeconds(@Range(from = 0, to = Integer.MAX_VALUE) int seconds) throws IllegalArgumentException;
 
     /**
      * Check whether this timer reached zero.
@@ -37,6 +47,22 @@ public interface ISecondTimer<E extends ISecondTimer.Events> extends EventProvid
      * @return True when the cached speed used by the most recent tick makes remaining time increase
      */
     boolean isReversed();
+
+    /**
+     * Get the freeze state of this timer.
+     *
+     * @return The freeze state. {@link TriState#DEFAULT} if this timer follows the freeze state from the game running it,
+     *  {@link TriState#TRUE} or {@link TriState#FALSE} only used when the freeze state of this timer ignores the game freeze state
+     */
+    TriState isFrozen();
+
+    /**
+     * Set the freeze state of this timer.
+     *
+     * @param state The freeze state
+     * @see #isFrozen()
+     */
+    void setFrozen(TriState state);
 
     /**
      * The events of a second timer.
