@@ -24,6 +24,14 @@ public interface IEliminateSequence {
     boolean contains(UUID uuid);
 
     /**
+     * Get the pending elimination of the given player.
+     *
+     * @param uuid The UUID of the player
+     * @return The pending elimination, or {@code null} if none was pending for that player
+     */
+    @Nullable Elimination get(UUID uuid);
+
+    /**
      * Remove and return the pending elimination of the given player.
      * <p>
      * Removing does not apply the elimination by itself; the caller decides what to do with the returned
