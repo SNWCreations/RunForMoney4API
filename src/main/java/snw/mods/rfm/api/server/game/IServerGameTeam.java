@@ -25,4 +25,21 @@ public interface IServerGameTeam extends IGameTeam {
      * @return True if friendly fire is allowed among the members of this team
      */
     boolean isAllowFriendlyFire();
+
+    /**
+     * Add the given player to this team. <br>
+     * If the player could be added to this team, it will leave the team it was in first, if any.
+     *
+     * @param player The player to be added to this team
+     * @return True if the player was added to this team
+     */
+    boolean addPlayer(IServerGamePlayer player);
+
+    /**
+     * Remove the given player from this team.
+     *
+     * @param player The player to be removed to this team
+     * @return True if the player was removed from this team
+     */
+    boolean removePlayer(IServerGamePlayer player);
 }
